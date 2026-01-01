@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tebak Angka Modern</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .game {
+      text-align: center;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px #00eaff;
+    }
+
+    h1 {
+      color: #bfffff;
+      text-shadow: 0 0 15px #00eaff;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 80px;
+      text-align: center;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 25px;
+      margin-top: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #00f0ff;
+      font-weight: bold;
+    }
+
+    .info {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game" id="gameBox">
+    <h1>🎯 Tebak Angka</h1>
+    <p>Angka antara <b>1 - 90</b></p>
+    <p>Nyawa: <span id="life">❤️❤️❤️❤️❤️</span></p>
+
+    <input type="number" id="guess" min="1" max="90">
+    <br>
+    <button onclick="check()">TEBAK</button>
+    <button onclick="resetGame()">RESET</button>
+
+    <div class="info" id="info"></div>
+  </div>
+
+  <script>
+    let angka, nyawa;
+
+    function startGame() {
+      angka = Math.floor(Math.random() * 90) + 1; // 1 - 90
+      nyawa = 5;
+      document.getElementById("life").innerText = "❤️❤️❤️❤️❤️";
+      document.getElementById("info").innerText = "";
+      document.getElementById("guess").value = "";
+    }
+
+    startGame();
+
+    function check() {
+      const tebakan = Number(document.getElementById("guess").value);
+      const info = document.getElementById("info");
+      const box = document.getElementById("gameBox");
+
+      if (!tebakan || tebakan < 1 || tebakan > 90) {
+        info.innerText = "Masukkan angka 1 - 90!";
+        return;
+      }
+
+      if (tebakan === angka) {
+        info.innerHTML = "🎉 BENAR! Kamu menang!";
+        info.style.color = "#7ffcff";
+        return;
+      }
+
+      nyawa--;
+      document.getElementById("life").innerText = "❤️".repeat(nyawa);
+
+      // 🔥 LOGIKA YANG KAMU MAU
+      if (tebakan < angka) {
+        info.innerText = "📉 Angkamu kecil";
+      } else {
+        info.innerText = "📈 Angkamu besar";
+      }
+
+      box.classList.add("shake");
+      setTimeout(() => box.classList.remove("shake"), 400);
+
+      if (nyawa === 0) {
+        info.innerHTML = "💀 Kalah! Angkanya: <b>" + angka + "</b>";
+      }
+    }
+
+    function resetGame() {
+      startGame();
+    }
+  </script>
+
+</body>
+</html>
